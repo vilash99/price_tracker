@@ -1,0 +1,101 @@
+{% extends "_base.html" %}
+
+{% block title %}Add Product{% endblock title %}
+
+{% block content %}
+<div class="mx-auto w-full max-w-2xl px-4 py-6 sm:px-6 lg:px-8">
+  <div class="mb-6">
+    <h1 class="text-2xl font-semibold tracking-tight text-slate-950">
+      Add product
+    </h1>
+    <p class="mt-1 text-sm text-slate-600">
+      Create an internal product before attaching competitor listings.
+    </p>
+  </div>
+
+  <div class="rounded-lg border border-slate-200 bg-white shadow-sm">
+    <form method="post" class="space-y-5 p-5" novalidate>
+      {% csrf_token %}
+
+      {% if form.non_field_errors %}
+        <div class="rounded-md border border-rose-200 bg-rose-50 px-4 py-3">
+          <p class="text-sm font-medium text-rose-800">
+            {{ form.non_field_errors }}
+          </p>
+        </div>
+      {% endif %}
+
+      <div>
+        <label for="{{ form.name.id_for_label }}" class="block text-sm font-medium text-slate-700">
+          Name
+        </label>
+        <div class="mt-2">
+          {{ form.name }}
+        </div>
+        {% for error in form.name.errors %}
+          <p class="mt-2 text-sm text-rose-600">{{ error }}</p>
+        {% endfor %}
+      </div>
+
+      <div class="grid gap-5 sm:grid-cols-2">
+        <div>
+          <label for="{{ form.sku.id_for_label }}" class="block text-sm font-medium text-slate-700">
+            SKU
+          </label>
+          <div class="mt-2">
+            {{ form.sku }}
+          </div>
+          {% for error in form.sku.errors %}
+            <p class="mt-2 text-sm text-rose-600">{{ error }}</p>
+          {% endfor %}
+        </div>
+
+        <div>
+          <label for="{{ form.brand.id_for_label }}" class="block text-sm font-medium text-slate-700">
+            Brand
+          </label>
+          <div class="mt-2">
+            {{ form.brand }}
+          </div>
+          {% for error in form.brand.errors %}
+            <p class="mt-2 text-sm text-rose-600">{{ error }}</p>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div>
+        <label for="{{ form.description.id_for_label }}" class="block text-sm font-medium text-slate-700">
+          Description
+        </label>
+        <div class="mt-2">
+          {{ form.description }}
+        </div>
+        {% for error in form.description.errors %}
+          <p class="mt-2 text-sm text-rose-600">{{ error }}</p>
+        {% endfor %}
+      </div>
+
+      <label for="{{ form.is_active.id_for_label }}" class="flex items-center gap-2 text-sm font-medium text-slate-700">
+        {{ form.is_active }}
+        Active
+      </label>
+
+      <div class="flex items-center justify-end gap-3 border-t border-slate-200 pt-5">
+        <a
+          href="{% url 'dashboard:index' %}"
+          class="inline-flex items-center justify-center rounded-md bg-white px-3.5 py-2 text-sm font-semibold text-slate-700 shadow-sm ring-1 ring-inset ring-slate-300 transition hover:bg-slate-50"
+        >
+          Cancel
+        </a>
+
+        <button
+          type="submit"
+          class="inline-flex items-center justify-center rounded-md bg-indigo-600 px-3.5 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+        >
+          Save product
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock content %}

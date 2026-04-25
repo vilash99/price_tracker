@@ -1,0 +1,81 @@
+<div class="hidden lg:flex items-center gap-6 text-sm text-gray-700">
+  {% if user.is_authenticated %}
+
+    <!-- Primary links -->
+    <a href="/" class="hover:text-gray-900">
+      Dashboard
+    </a>
+
+    <a href="{% url 'tracking:tracked_item_list' %}" class="hover:text-gray-900">
+      Products
+    </a>
+
+    <a href="{% url 'tracking:alert_list' %}" class="hover:text-gray-900">
+      Alerts
+    </a>
+
+    <a href="{% url 'tracking:export_page' %}" class="hover:text-gray-900">
+      Exports
+    </a>
+
+    <!-- Admin menu -->
+    {% if user.is_superuser or user.role == 'superuser' or user.role == 'admin' %}
+      <div class="relative user-menu">
+        <!-- Trigger -->
+        <button class="inline-flex items-center gap-1 text-gray-700 hover:text-gray-900 user-menu-btn">
+          <span>Admin</span>
+          <span class="text-xs">▾</span>
+        </button>
+
+        <!-- Dropdown -->
+        <div
+          class="absolute right-0 top-full mt-2 w-48 bg-white border border-gray-200 rounded-md py-1 text-gray-700 shadow-lg hidden user-menu-dropdown">
+          <a href="{% url 'accounts:user_list' %}" class="block px-3 py-1.5 hover:bg-gray-100 hover:text-gray-900">
+            Account Users
+          </a>
+          <a href="{% url 'accounts:role_permissions' %}" class="block px-3 py-1.5 hover:bg-gray-100 hover:text-gray-900">
+            Roles Permissions
+          </a>
+          <a href="{% url 'audit:audit_logs' %}" class="block px-3 py-1.5 hover:bg-gray-100 hover:text-gray-900">
+            Audit Logs
+          </a>
+        </div>
+      </div>
+    {% endif %}
+
+    <!-- User menu -->
+    <div class="relative user-menu">
+      <!-- Trigger -->
+      <button class="inline-flex items-center gap-2 text-gray-700 hover:text-gray-900 user-menu-btn">
+        <span class="capitalize">
+          Hi, {{ user.first_name|default:user.username }}
+        </span>
+
+        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-rose-100 text-rose-700">
+          {{ user.get_role_display }}
+        </span>
+
+        <span class="text-xs">▾</span>
+      </button>
+
+      <!-- Dropdown -->
+      <div
+        class="absolute right-0 top-full mt-2 w-48 bg-white border border-gray-200 rounded-md py-1 text-gray-700 shadow-lg hidden user-menu-dropdown">
+        <a href="{% url 'accounts:profile' %}" class="block px-3 py-1.5 hover:bg-gray-100 hover:text-gray-900">
+          Profile
+        </a>
+        <a href="{% url 'accounts:password_change' %}" class="block px-3 py-1.5 hover:bg-gray-100 hover:text-gray-900">
+          Change Password
+        </a>
+        <a href="{% url 'accounts:logout' %}" class="block px-3 py-1.5 hover:bg-gray-100 hover:text-gray-900">
+          Log Out
+        </a>
+      </div>
+    </div>
+
+  {% else %}
+    <a href="{% url 'accounts:login' %}" class="hover:text-gray-900">
+      Log In
+    </a>
+  {% endif %}
+</div>

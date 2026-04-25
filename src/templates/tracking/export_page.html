@@ -1,0 +1,109 @@
+{% extends "_base.html" %}
+
+{% block title %}Exports{% endblock title %}
+
+{% block content %}
+<div class="py-2">
+  <div class="mb-6">
+    <h1 class="text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">
+      Export Data
+    </h1>
+    <p class="mt-1 text-sm text-slate-600">
+      Download price history as CSV with a few focused filters.
+    </p>
+  </div>
+
+  <div class="max-w-3xl rounded-lg border border-slate-200 bg-white shadow-sm">
+    <div class="border-b border-slate-200 px-5 py-4">
+      <h2 class="text-base font-semibold text-slate-950">
+        CSV export
+      </h2>
+      <p class="mt-1 text-sm text-slate-500">
+        Choose a competitor and date range, then export the matching history.
+      </p>
+    </div>
+
+    <form
+      method="get"
+      action="{% url 'tracking:price_history_csv' %}"
+      class="space-y-5 px-5 py-5"
+    >
+      <div class="grid gap-5 sm:grid-cols-2">
+        <div>
+          <label for="competitor" class="block text-sm font-medium text-slate-700">
+            Competitor
+          </label>
+          <div class="mt-2">
+            <select
+              id="competitor"
+              name="competitor"
+              class="block w-full rounded-md border-0 px-3 py-2 text-sm text-slate-950 shadow-sm ring-1 ring-inset ring-slate-300 focus:ring-2 focus:ring-inset focus:ring-indigo-600"
+            >
+              <option value="">All competitors</option>
+              {% for competitor in competitors %}
+                <option value="{{ competitor.id }}" {% if filters.competitor == competitor.id|stringformat:"s" %}selected{% endif %}>
+                  {{ competitor.name }}
+                </option>
+              {% endfor %}
+            </select>
+          </div>
+        </div>
+
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label for="date_from" class="block text-sm font-medium text-slate-700">
+              From
+            </label>
+            <div class="mt-2">
+              <input
+                type="date"
+                id="date_from"
+                name="date_from"
+                value="{{ filters.date_from }}"
+                class="block w-full rounded-md border-0 px-3 py-2 text-sm text-slate-950 shadow-sm ring-1 ring-inset ring-slate-300 focus:ring-2 focus:ring-inset focus:ring-indigo-600"
+              >
+            </div>
+          </div>
+
+          <div>
+            <label for="date_to" class="block text-sm font-medium text-slate-700">
+              To
+            </label>
+            <div class="mt-2">
+              <input
+                type="date"
+                id="date_to"
+                name="date_to"
+                value="{{ filters.date_to }}"
+                class="block w-full rounded-md border-0 px-3 py-2 text-sm text-slate-950 shadow-sm ring-1 ring-inset ring-slate-300 focus:ring-2 focus:ring-inset focus:ring-indigo-600"
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rounded-md bg-slate-50 px-4 py-3 ring-1 ring-inset ring-slate-200">
+        <p class="text-sm text-slate-600">
+          The CSV includes product, competitor, tracked URL, price, currency, availability, and observation timestamp.
+        </p>
+      </div>
+
+      <div class="flex flex-col-reverse gap-3 border-t border-slate-200 pt-5 sm:flex-row sm:items-center sm:justify-end">
+        <a
+          href="{% url 'tracking:export_page' %}"
+          class="inline-flex items-center justify-center rounded-md bg-white px-3.5 py-2 text-sm font-semibold text-slate-700 shadow-sm ring-1 ring-inset ring-slate-300 transition hover:bg-slate-50"
+        >
+          Reset
+        </a>
+
+        <button
+          type="submit"
+          class="inline-flex items-center justify-center rounded-md bg-indigo-600 px-3.5 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+        >
+          Export CSV
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock content %}

@@ -1,0 +1,113 @@
+{% extends "_base.html" %}
+
+{% block title %}Alerts{% endblock title %}
+
+{% block content %}
+<div class="py-2">
+  <div class="mb-6">
+    <h1 class="text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">
+      Alerts
+    </h1>
+    <p class="mt-1 text-sm text-slate-600">
+      Review recent price movements and threshold notifications across tracked products.
+    </p>
+  </div>
+
+  <div class="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm">
+    <div class="overflow-x-auto">
+      <table class="min-w-full divide-y divide-slate-200">
+        <thead class="bg-slate-50">
+          <tr>
+            <th scope="col" class="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
+              Type
+            </th>
+            <th scope="col" class="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
+              Product
+            </th>
+            <th scope="col" class="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
+              Competitor
+            </th>
+            <th scope="col" class="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
+              Timestamp
+            </th>
+            <th scope="col" class="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
+              Status
+            </th>
+          </tr>
+        </thead>
+
+        <tbody class="divide-y divide-slate-100 bg-white">
+          {% for alert in alerts %}
+            <tr class="hover:bg-slate-50">
+              <td class="whitespace-nowrap px-5 py-4">
+                {% if alert.alert_type == "price_below_threshold" %}
+                  <span class="inline-flex items-center gap-2 rounded-md bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-700 ring-1 ring-inset ring-emerald-200">
+                    <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+                    Price drop
+                  </span>
+                {% else %}
+                  <span class="inline-flex items-center gap-2 rounded-md bg-rose-50 px-2.5 py-1 text-xs font-medium text-rose-700 ring-1 ring-inset ring-rose-200">
+                    <span class="h-2 w-2 rounded-full bg-rose-500"></span>
+                    Price increase
+                  </span>
+                {% endif %}
+              </td>
+
+              <td class="px-5 py-4">
+                <div class="text-sm font-medium text-slate-950">
+                  {{ alert.tracked_item.display_name|default:alert.tracked_item.product.name }}
+                </div>
+                <div class="mt-1 text-xs text-slate-500">
+                  {{ alert.currency }} {{ alert.current_price }}
+                </div>
+              </td>
+
+              <td class="whitespace-nowrap px-5 py-4 text-sm text-slate-600">
+                {{ alert.tracked_item.competitor.name }}
+              </td>
+
+              <td class="whitespace-nowrap px-5 py-4 text-sm text-slate-600">
+                {{ alert.triggered_at|date:"M d, Y H:i" }}
+              </td>
+
+              <td class="whitespace-nowrap px-5 py-4">
+                {% if alert.status == "open" %}
+                  <span class="inline-flex items-center rounded-md bg-amber-50 px-2 py-1 text-xs font-medium text-amber-700 ring-1 ring-inset ring-amber-200">
+                    Open
+                  </span>
+                {% elif alert.status == "acknowledged" %}
+                  <span class="inline-flex items-center rounded-md bg-indigo-50 px-2 py-1 text-xs font-medium text-indigo-700 ring-1 ring-inset ring-indigo-200">
+                    Acknowledged
+                  </span>
+                {% else %}
+                  <span class="inline-flex items-center rounded-md bg-slate-100 px-2 py-1 text-xs font-medium text-slate-700 ring-1 ring-inset ring-slate-200">
+                    Resolved
+                  </span>
+                {% endif %}
+              </td>
+            </tr>
+          {% empty %}
+            <tr>
+              <td colspan="5" class="px-5 py-12 text-center">
+                <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-slate-100">
+                  <svg class="h-6 w-6 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.29 3.86l-7.5 13A1 1 0 0 0 3.66 18h16.68a1 1 0 0 0 .87-1.5l-7.5-13a1 1 0 0 0-1.74 0Z" />
+                  </svg>
+                </div>
+                <h3 class="mt-4 text-sm font-semibold text-slate-950">
+                  No alerts yet
+                </h3>
+                <p class="mt-1 text-sm text-slate-500">
+                  Alerts will appear here once threshold or price movement rules are triggered.
+                </p>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  {% include "_partials/_pagination.html" %}
+</div>
+{% endblock content %}

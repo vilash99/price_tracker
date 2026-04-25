@@ -1,0 +1,14 @@
+.git
+.venv
+__pycache__
+*.pyc
+.pytest_cache
+.mypy_cache
+.ruff_cache
+.env
+.env.*
+*.sqlite3
+postgres_data
+redis_data
+node_modules
+src/staticfiles

@@ -1,0 +1,74 @@
+<div
+  class="lg:hidden border-t border-gray-200 bg-white hidden"
+  id="mobile-menu"
+>
+  <div class="px-4 pt-3 pb-4 space-y-2 text-sm text-gray-700">
+
+    {% if user.is_authenticated %}
+
+      <!-- Primary links -->
+      <a href="/" class="block px-2 py-1.5 rounded hover:bg-gray-100 hover:text-gray-900">
+        Dashboard
+      </a>
+
+      <a href="{% url 'tracking:tracked_item_list' %}" class="block px-2 py-1.5 rounded hover:bg-gray-100 hover:text-gray-900">
+        Products
+      </a>
+
+      <a href="{% url 'tracking:alert_list' %}" class="block px-2 py-1.5 rounded hover:bg-gray-100 hover:text-gray-900">
+        Alerts
+      </a>
+
+      <a href="{% url 'tracking:export_page' %}" class="block px-2 py-1.5 rounded hover:bg-gray-100 hover:text-gray-900">
+        Exports
+      </a>
+
+      {% if user.role == 'superuser' or user.is_superuser %}
+        <!-- Admin section -->
+        <div class="pt-3 mt-3 border-t border-gray-200 space-y-2">
+          <p class="text-xs uppercase tracking-wide text-gray-500 px-2">
+            Admin
+          </p>
+
+          <a href="{% url 'accounts:user_list' %}" class="block px-2 py-1.5 rounded hover:bg-gray-100 hover:text-gray-900">
+            Account Users
+          </a>
+
+          <a href="{% url 'accounts:role_permissions' %}" class="block px-2 py-1.5 rounded hover:bg-gray-100 hover:text-gray-900">
+            Roles Permissions
+          </a>
+
+          <a href="{% url 'audit:audit_logs' %}" class="block px-2 py-1.5 rounded hover:bg-gray-100 hover:text-gray-900">
+            Audit Logs
+          </a>
+        </div>
+      {% endif %}
+
+      <!-- Account section -->
+      <div class="pt-3 mt-3 border-t border-gray-200 space-y-2">
+        <p class="text-xs uppercase tracking-wide text-gray-500 px-2">
+          Account
+        </p>
+
+        <a href="{% url 'accounts:profile' %}" class="block px-2 py-1.5 rounded hover:bg-gray-100 hover:text-gray-900">
+          Profile
+        </a>
+
+        <a href="{% url 'accounts:password_change' %}" class="block px-2 py-1.5 rounded hover:bg-gray-100 hover:text-gray-900">
+          Change Password
+        </a>
+
+        <a href="{% url 'accounts:logout' %}" class="block px-2 py-1.5 rounded hover:bg-gray-100 hover:text-gray-900">
+          Log Out
+        </a>
+      </div>
+
+    {% else %}
+
+      <a href="{% url 'accounts:login' %}" class="block px-2 py-1.5 rounded hover:bg-gray-100 hover:text-gray-900">
+        Log In
+      </a>
+
+    {% endif %}
+  </div>
+</div>

@@ -1,0 +1,110 @@
+{% extends "_base.html" %}
+
+{% block title %}Add Tracked Product{% endblock title %}
+
+{% block content %}
+<div class="mx-auto w-full max-w-3xl py-2">
+  <div class="mb-6">
+    <h1 class="text-2xl font-semibold tracking-tight text-slate-950">
+      Add tracked product
+    </h1>
+    <p class="mt-1 text-sm text-slate-600">
+      Save a competitor listing with a clean name and an optional price threshold.
+    </p>
+  </div>
+
+  <div class="rounded-lg border border-slate-200 bg-white shadow-sm">
+    <form method="post" class="space-y-6 p-5 sm:p-6" novalidate>
+      {% csrf_token %}
+
+      {% if form.non_field_errors %}
+        <div class="rounded-md border border-rose-200 bg-rose-50 px-4 py-3">
+          <p class="text-sm font-medium text-rose-800">
+            {{ form.non_field_errors }}
+          </p>
+        </div>
+      {% endif %}
+
+      <div class="grid gap-5 sm:grid-cols-2">
+        <div>
+          <label for="{{ form.competitor.id_for_label }}" class="block text-sm font-medium text-slate-700">
+            Competitor
+          </label>
+          <div class="mt-2">
+            {{ form.competitor }}
+          </div>
+          {% for error in form.competitor.errors %}
+            <p class="mt-2 text-sm text-rose-600">{{ error }}</p>
+          {% endfor %}
+        </div>
+
+        <div>
+          <label for="{{ form.product_name.id_for_label }}" class="block text-sm font-medium text-slate-700">
+            Product name
+          </label>
+          <div class="mt-2">
+            {{ form.product_name }}
+          </div>
+          {% for error in form.product_name.errors %}
+            <p class="mt-2 text-sm text-rose-600">{{ error }}</p>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="grid gap-5 sm:grid-cols-[1fr_220px]">
+        <div>
+          <label for="{{ form.url.id_for_label }}" class="block text-sm font-medium text-slate-700">
+            Product URL
+          </label>
+          <div class="mt-2">
+            {{ form.url }}
+          </div>
+          {% for error in form.url.errors %}
+            <p class="mt-2 text-sm text-rose-600">{{ error }}</p>
+          {% endfor %}
+        </div>
+
+        <div>
+          <label for="{{ form.alert_price_below.id_for_label }}" class="block text-sm font-medium text-slate-700">
+            Threshold price
+          </label>
+          <div class="mt-2">
+            {{ form.alert_price_below }}
+          </div>
+          {% for error in form.alert_price_below.errors %}
+            <p class="mt-2 text-sm text-rose-600">{{ error }}</p>
+          {% endfor %}
+          <p class="mt-2 text-xs text-slate-500">
+            Optional. You will be alerted when the price drops below this amount.
+          </p>
+        </div>
+      </div>
+
+      <div class="rounded-md bg-slate-50 px-4 py-3 ring-1 ring-inset ring-slate-200">
+        <p class="text-sm text-slate-600">
+          Need a separate internal product record first?
+          <a href="{% url 'tracking:product_add' %}" class="font-medium text-indigo-600 hover:text-indigo-700">
+            Create one here.
+          </a>
+        </p>
+      </div>
+
+      <div class="flex flex-col-reverse gap-3 border-t border-slate-200 pt-5 sm:flex-row sm:items-center sm:justify-end">
+        <a
+          href="{% url 'tracking:tracked_item_list' %}"
+          class="inline-flex items-center justify-center rounded-md bg-white px-3.5 py-2 text-sm font-semibold text-slate-700 shadow-sm ring-1 ring-inset ring-slate-300 transition hover:bg-slate-50"
+        >
+          Cancel
+        </a>
+
+        <button
+          type="submit"
+          class="inline-flex items-center justify-center rounded-md bg-indigo-600 px-3.5 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+        >
+          Save tracked product
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock content %}

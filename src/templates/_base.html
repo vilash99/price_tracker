@@ -1,0 +1,105 @@
+{% load static %}
+{% load access_tags %}
+
+<!DOCTYPE html>
+<html lang="en" class="bg-gray-100 text-gray-900">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Price Tracker - {% block title %}{% endblock title %}</title>
+
+  <!-- TailwindCSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- <link rel="stylesheet" href="{% static 'css/output.css' %}"/> -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <script src="{% static 'js/jquery-3.6.0.min.js' %}"></script>
+
+  <link rel="stylesheet" href="{% static 'css/select2.min.css' %}">
+  <script src="{% static 'js/select2.min.js' %}"></script>
+
+  {% block css %}
+  {% endblock css %}
+</head>
+<body class="min-h-screen flex flex-col bg-gray-100 text-gray-900">
+
+  <!-- Navbar -->
+  <nav class="bg-white border-b border-gray-200 text-gray-900">
+    <div class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-16 items-center">
+
+        <!-- Left: Logo -->
+        <div class="flex items-center">
+          <a href="/" class="flex items-center gap-2">
+            <img src="{% static 'images/logo.png' %}" alt="price-tracker" class="h-8 w-auto">
+            <span class="text-sm font-semibold hidden sm:inline">
+              Price Tracker
+            </span>
+          </a>
+        </div>
+
+        <!-- Right: Desktop nav -->
+        {% include '_partials/desktop_nav.html' %}
+
+        <!-- Mobile menu button -->
+        <div class="lg:hidden">
+          <button type="button"
+                  id="nav-toggle"
+                  class="inline-flex items-center justify-center p-2 rounded-md hover:bg-neutral-200 focus:outline-none"
+                  aria-controls="mobile-menu"
+                  aria-expanded="false">
+            <span class="sr-only">Open main menu</span>
+            <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Mobile nav -->
+    {% include '_partials/mobile_nav.html' %}
+  </nav>
+
+  <!-- Messages -->
+  {% include '_partials/flash_messages.html' %}
+
+  <!-- Main content -->
+  <main class="flex-1 w-full bg-red-10">
+    <div class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      {% block content %}
+      {% endblock content %}
+    </div>
+  </main>
+
+ <!-- Footer -->
+  <footer class="border-t border-gray-200 bg-white">
+    <div class="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <p class="text-xs text-center text-gray-600">
+        © <span id="current-year"></span> VPK Technologies. All rights reserved.
+        <span class="mx-1">•</span>
+        Designed &amp; Developed by
+        <a
+          href="https://www.vpktechnologies.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-medium text-gray-900 hover:underline"
+        >
+          VPK Technologies
+        </a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="{% static 'js/base.js' %}"></script>
+
+  {% block js %}
+  {% endblock js %}
+
+  <script>
+    document.getElementById("current-year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
